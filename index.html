@@ -25,92 +25,128 @@
 <nav><a href="#ru">Русский</a><a href="#en">English</a><a href="#az">Azərbaycanca</a></nav>
 <section id="ru" lang="ru">
 <h1>Политика конфиденциальности Clarote</h1>
-<p class="meta">Последнее обновление: 12.11.2026</p>
+<p class="meta">Последнее обновление: 10.12.2026</p>
 
 <p>Clarote («приложение») предоставляет Active Dream Studio («мы»). Эта политика объясняет, что приложение делает с вашими данными. Контакт: <a href="mailto:shahriyartechstack@gmail.com">shahriyartechstack@gmail.com</a>.</p>
 
 <h2>1. Ваши заметки остаются на устройстве</h2>
-<p>Заметки, краткие содержания и настройки хранятся локально на вашем телефоне. У нас нет сервера приложения и пользовательских аккаунтов, и мы не можем видеть ваши заметки.</p>
+<p>Заметки, краткие содержания, категории, теги, чек-листы и поручения, напоминания и настройки хранятся только на вашем телефоне. В приложении нет аккаунтов, и мы не видим ваши заметки. Вы можете экспортировать заметки в выбранный вами файл и удалить их в любой момент.</p>
 
-<h2>2. ИИ через Gemini (по желанию)</h2>
-<p>Функции ИИ (резюме, помощник по письму) работают через Gemini и включаются, только если вы добавите свой API-ключ Google AI Studio, текст, который вы выбрали для обработки ИИ (например, заметку, которую просите кратко пересказать), отправляется с вашего телефона напрямую в Gemini API компании Google. Мы этот текст не получаем. Обработка текста в Google регулируется условиями и политикой конфиденциальности Google для Gemini API. На бесплатных тарифах Google может использовать отправленный контент для улучшения своих продуктов. Ваш API-ключ хранится на устройстве в зашифрованном виде и передаётся только в Gemini API компании Google. Вы можете отключить Gemini в настройках ИИ в любое время: ключ будет удалён из приложения.</p>
+<h2>2. ИИ на телефоне</h2>
+<p>На поддерживаемых телефонах ИИ Clarote работает прямо на устройстве. Для этого приложение один раз скачивает модель ИИ с сервиса Hugging Face (Hugging Face, Inc.), только по Wi‑Fi. При загрузке Hugging Face получает IP-адрес телефона и стандартные данные запроса; ваши заметки и другие данные при этом не передаются. Когда ИИ работает на телефоне, текст заметки не покидает устройство. Если телефон не поддерживает такой режим или ответ на телефоне не прошёл проверку качества, запрос может быть выполнен облачным ИИ (раздел 3), если он у вас включён. Загрузку можно выключить в настройках ИИ, при этом модель удаляется с телефона.</p>
 
-<h2>3. Микрофон и распознавание речи</h2>
-<p>Приложение запрашивает доступ к микрофону, чтобы превращать вашу речь в текст. Распознавание речи выполняет сервис вашего устройства. Он может предоставляться Google и, в зависимости от настроек устройства, обрабатывать звук на своих серверах.</p>
+<h2>3. Облачный ИИ через Google Gemini</h2>
+<p>Облачный ИИ работает только по вашему действию (например, «Резюме», «Улучшить», «Спросить заметки», перевод или поиск времени для напоминания). Тогда нужный для этого текст отправляется в Google Gemini:</p>
+<p>• в режиме <b>ИИ Clarote</b> — через Google Firebase AI Logic и только после вашего разрешения в настройках ИИ. ИИ Clarote использует платный уровень Gemini API, на котором, по заявлению Google, запросы и ответы не используются для улучшения его продуктов;<br>
+• с <b>вашим ключом Gemini</b> — напрямую в Gemini API Google от вашего аккаунта Google. На бесплатных тарифах Google может использовать отправленный контент для улучшения своих продуктов. Ключ хранится на устройстве в зашифрованном виде и удаляется из приложения, когда вы отключаете Gemini.</p>
+<p>Перед отправкой номера телефонов и карт по умолчанию заменяются метками (это можно выключить). «Спросить заметки» отправляет не больше пяти заметок, подходящих к вопросу. К этой обработке применяются условия и политика конфиденциальности Google для Gemini API.</p>
 
-<h2>4. Чего мы не делаем</h2>
-<p>Мы не показываем рекламу, не продаём и не передаём ваши данные и не используем стороннюю аналитику и сервисы сбора отчётов о сбоях.</p>
+<h2>4. Наш сервер</h2>
+<p>Чтобы дать каждому устройству ограниченное число бесплатных действий ИИ Clarote, приложение отправляет на наш сервер (Google Firebase) необратимый хэш идентификатора Android вашего устройства. Сервер хранит только производный от него ключевой хэш, счётчик действий и одноразовые служебные отметки, которые живут несколько минут. Заметки на сервер не попадают. Для защиты сервера от злоупотреблений используется Google Play Integrity (Firebase App Check): Google проверяет, что запрос пришёл от настоящего приложения.</p>
 
-<h2>5. Удаление данных</h2>
-<p>Вы можете в любое время удалить заметки в приложении. При удалении приложения с устройства удаляются все данные, которые оно сохранило. Данные приложения не входят в резервные копии устройства.</p>
+<h2>5. Микрофон и распознавание речи</h2>
+<p>Приложение запрашивает доступ к микрофону, чтобы превращать вашу речь в текст. Распознавание речи выполняет сервис вашего устройства. Он может предоставляться Google и, в зависимости от настроек устройства, обрабатывать звук на своих серверах. Clarote получает только распознанный текст.</p>
 
-<h2>6. Дети</h2>
+<h2>6. Уведомления и блокировка</h2>
+<p>Напоминания и утренняя сводка создаются на телефоне, ничего о них нам не отправляется. Блокировка приложения использует блокировку экрана Android (отпечаток, лицо или PIN-код); приложение не получает ваши биометрические данные.</p>
+
+<h2>7. Чего мы не делаем</h2>
+<p>Мы не показываем рекламу, не продаём и не передаём ваши данные для рекламы и не используем стороннюю аналитику и сервисы сбора отчётов о сбоях.</p>
+
+<h2>8. Удаление данных</h2>
+<p>Вы можете в любое время удалить заметки в приложении. При удалении приложения с устройства удаляются все данные, которые оно сохранило, включая модель ИИ. Данные приложения не входят в резервные копии устройства. Счётчик на сервере не содержит заметок и не связан с вашим именем или аккаунтом; по вопросам о нём пишите на адрес ниже.</p>
+
+<h2>9. Дети</h2>
 <p>Приложение не предназначено для лиц младше 18 лет, и мы не собираем их данные сознательно.</p>
 
-<h2>7. Изменения</h2>
+<h2>10. Изменения</h2>
 <p>Если мы изменим эту политику, мы обновим дату выше. О существенных изменениях мы сообщим в приложении или на странице в магазине.</p>
 
-<h2>8. Контакты</h2>
+<h2>11. Контакты</h2>
 <p>Вопросы по этой политике: <a href="mailto:shahriyartechstack@gmail.com">shahriyartechstack@gmail.com</a>.</p>
 </section>
 <section id="en" lang="en">
 <h1>Clarote Privacy Policy</h1>
-<p class="meta">Last updated: 12 November 2026</p>
+<p class="meta">Last updated: 10 December 2026</p>
 
 <p>Clarote (&ldquo;the app&rdquo;) is provided by Active Dream Studio (&ldquo;we&rdquo;). This policy explains what the app does with your data. Contact: <a href="mailto:shahriyartechstack@gmail.com">shahriyartechstack@gmail.com</a>.</p>
 
 <h2>1. Your notes stay on your device</h2>
-<p>Notes, summaries and settings are stored locally on your phone. We do not run a server for the app, we do not have user accounts, and we cannot see your notes.</p>
+<p>Notes, summaries, categories, tags, checklists and action items, reminders and settings are stored only on your phone. The app has no accounts, and we cannot see your notes. You can export your notes to a file you choose and delete them at any time.</p>
 
-<h2>2. AI via Gemini (optional)</h2>
-<p>AI features (summaries, writing assistant) work through Gemini and are turned on only if you add your own Google AI Studio API key, the text you choose to process with AI (for example, a note you ask to summarize) is sent from your phone directly to Google&rsquo;s Gemini API. We do not receive it. Google&rsquo;s handling of that text is governed by Google&rsquo;s terms and privacy policy for the Gemini API. On free tiers, Google may use submitted content to improve its products. Your API key is stored encrypted on your device and is sent only to Google&rsquo;s Gemini API. You can disconnect Gemini at any time in AI settings, which deletes the key from the app.</p>
+<h2>2. AI on your phone</h2>
+<p>On supported phones, Clarote AI runs on the device itself. For this, the app downloads an AI model once from Hugging Face (Hugging Face, Inc.), over Wi&#8209;Fi only. During the download, Hugging Face receives your phone&rsquo;s IP address and standard request data; your notes and other data are not sent. When AI runs on your phone, the note text does not leave the device. If your phone does not support this mode, or an answer made on the phone does not pass a quality check, the request may be handled by cloud AI (section 3) if you have it turned on. You can turn the download off in AI settings, which deletes the model from your phone.</p>
 
-<h2>3. Microphone and speech recognition</h2>
-<p>The app asks for microphone permission to turn your speech into text. Speech recognition is performed by the speech recognition service of your device. It may be provided by Google and, depending on your device settings, may process audio on its servers.</p>
+<h2>3. Cloud AI via Google Gemini</h2>
+<p>Cloud AI runs only when you ask for it (for example, Summary, Improve, Ask your notes, translation, or finding a time for a reminder). Then the text needed for that action is sent to Google Gemini:</p>
+<p>&bull; with <b>Clarote AI</b>, through Google Firebase AI Logic, only after you allow it in AI settings. Clarote AI uses Google&rsquo;s paid Gemini API tier, under which Google states it does not use prompts and responses to improve its products;<br>
+&bull; with <b>your own Gemini key</b>, directly to Google&rsquo;s Gemini API under your own Google account. On free tiers, Google may use submitted content to improve its products. Your key is stored encrypted on your device and is deleted from the app when you disconnect Gemini.</p>
+<p>Before sending, phone and card numbers are replaced with placeholders by default (you can turn this off). Ask your notes sends at most five notes that match your question. Google&rsquo;s terms and privacy policy for the Gemini API apply to this processing.</p>
 
-<h2>4. What we do not do</h2>
-<p>We do not show ads, do not sell or share your data, and do not use third-party analytics or crash-reporting tools.</p>
+<h2>4. Our server</h2>
+<p>To give each device a limited number of free Clarote AI actions, the app sends a one-way hash of your device&rsquo;s Android ID to our server (Google Firebase). The server stores only a keyed hash derived from it, an action counter, and one-time service records that expire within minutes. Your notes are never sent to the server. To protect the server from abuse, the app uses Google Play Integrity (Firebase App Check), which lets Google confirm that a request comes from the genuine app.</p>
 
-<h2>5. Deleting your data</h2>
-<p>You can delete notes inside the app at any time. Uninstalling the app removes all data the app stored on your device. App data is excluded from device backups.</p>
+<h2>5. Microphone and speech recognition</h2>
+<p>The app asks for microphone permission to turn your speech into text. Speech recognition is performed by the speech recognition service of your device. It may be provided by Google and, depending on your device settings, may process audio on its servers. Clarote receives only the recognized text.</p>
 
-<h2>6. Children</h2>
+<h2>6. Notifications and app lock</h2>
+<p>Reminders and the morning brief are created on your phone; nothing about them is sent to us. App lock uses Android&rsquo;s screen lock (fingerprint, face or PIN); the app never receives your biometric data.</p>
+
+<h2>7. What we do not do</h2>
+<p>We do not show ads, do not sell your data or share it for advertising, and do not use third-party analytics or crash-reporting tools.</p>
+
+<h2>8. Deleting your data</h2>
+<p>You can delete notes inside the app at any time. Uninstalling the app removes all data the app stored on your device, including the AI model. App data is excluded from device backups. The counter on our server contains no notes and is not linked to your name or any account; for questions about it, write to the address below.</p>
+
+<h2>9. Children</h2>
 <p>The app is not intended for anyone under 18, and we do not knowingly collect their data.</p>
 
-<h2>7. Changes</h2>
+<h2>10. Changes</h2>
 <p>If we change this policy, we will update the date above. Material changes will be described in the app or on the store page.</p>
 
-<h2>8. Contact</h2>
+<h2>11. Contact</h2>
 <p>Questions about this policy: <a href="mailto:shahriyartechstack@gmail.com">shahriyartechstack@gmail.com</a>.</p>
 </section>
 <section id="az" lang="az">
 <h1>Clarote Məxfilik Siyasəti</h1>
-<p class="meta">Son yenilənmə: 12.11.2026</p>
+<p class="meta">Son yenilənmə: 10.12.2026</p>
 
 <p>Clarote (&ldquo;tətbiq&rdquo;) Active Dream Studio (&ldquo;biz&rdquo;) tərəfindən təqdim olunur. Bu siyasət tətbiqin məlumatlarınızla nə etdiyini izah edir. Əlaqə: <a href="mailto:shahriyartechstack@gmail.com">shahriyartechstack@gmail.com</a>.</p>
 
 <h2>1. Qeydləriniz cihazınızda qalır</h2>
-<p>Qeydlər, xülasələr və tənzimləmələr telefonunuzda lokal saxlanılır. Tətbiq üçün serverimiz və istifadəçi hesablarımız yoxdur, qeydlərinizi görə bilmirik.</p>
+<p>Qeydlər, xülasələr, kateqoriyalar, teqlər, siyahılar və tapşırıqlar, xatırlatmalar və tənzimləmələr yalnız telefonunuzda saxlanılır. Tətbiqdə hesab yoxdur və biz qeydlərinizi görə bilmirik. Qeydləri seçdiyiniz fayla ixrac edə və istənilən vaxt silə bilərsiniz.</p>
 
-<h2>2. Gemini vasitəsilə süni intellekt (könüllü)</h2>
-<p>Süni intellekt funksiyaları (xülasə, yazı köməkçisi) Gemini vasitəsilə işləyir və yalnız öz Google AI Studio API açarınızı əlavə etdikdə aktiv olur. Süni intellektlə emal etmək üçün seçdiyiniz mətn (məsələn, xülasə istədiyiniz qeyd) telefonunuzdan birbaşa Google-un Gemini API-sinə göndərilir. Biz bu mətni almırıq. Mətnin Google-da emalı Google-un Gemini API üzrə şərtləri və məxfilik siyasəti ilə tənzimlənir. Pulsuz tariflərdə Google göndərilən məzmunu məhsullarını təkmilləşdirmək üçün istifadə edə bilər. API açarınız cihazda şifrələnmiş şəkildə saxlanılır və yalnız Google-un Gemini API-sinə göndərilir. Gemini-ni istənilən vaxt süni intellekt tənzimləmələrində söndürə bilərsiniz: açar tətbiqdən silinəcək.</p>
+<h2>2. Telefonda süni intellekt</h2>
+<p>Dəstəklənən telefonlarda Clarote AI birbaşa cihazda işləyir. Bunun üçün tətbiq süni intellekt modelini Hugging Face (Hugging Face, Inc.) xidmətindən bir dəfə, yalnız Wi&#8209;Fi ilə yükləyir. Yükləmə zamanı Hugging Face telefonun IP ünvanını və standart sorğu məlumatlarını alır; qeydləriniz və digər məlumatlarınız göndərilmir. Süni intellekt telefonda işlədikdə qeydin mətni cihazdan çıxmır. Telefon bu rejimi dəstəkləmirsə və ya telefonda hazırlanan cavab keyfiyyət yoxlamasından keçmirsə, sorğunu bulud süni intellekti (bölmə 3) yerinə yetirə bilər, əgər o sizdə aktivdirsə. Yükləməni süni intellekt tənzimləmələrində söndürə bilərsiniz, bu zaman model telefondan silinir.</p>
 
-<h2>3. Mikrofon və nitqin tanınması</h2>
-<p>Tətbiq nitqinizi mətnə çevirmək üçün mikrofon icazəsi istəyir. Nitqin tanınmasını cihazınızın nitq tanıma xidməti həyata keçirir. Bu xidməti Google təqdim edə bilər və cihaz tənzimləmələrindən asılı olaraq səsi öz serverlərində emal edə bilər.</p>
+<h2>3. Google Gemini vasitəsilə bulud süni intellekti</h2>
+<p>Bulud süni intellekti yalnız siz istədikdə işləyir (məsələn, «Xülasə», «Təkmilləşdir», «Qeydlərdən soruş», tərcümə və ya xatırlatma üçün vaxtın tapılması). Bu zaman həmin əməliyyat üçün lazım olan mətn Google Gemini-yə göndərilir:</p>
+<p>&bull; <b>Clarote AI</b> rejimində — Google Firebase AI Logic vasitəsilə və yalnız süni intellekt tənzimləmələrində icazə verdikdən sonra. Clarote AI Gemini API-nin ödənişli səviyyəsindən istifadə edir; Google-un bəyanatına görə, bu səviyyədə sorğu və cavablar məhsullarını təkmilləşdirmək üçün istifadə olunmur;<br>
+&bull; <b>öz Gemini açarınızla</b> — birbaşa Google-un Gemini API-sinə, öz Google hesabınızdan. Pulsuz tariflərdə Google göndərilən məzmunu məhsullarını təkmilləşdirmək üçün istifadə edə bilər. Açar cihazda şifrələnmiş şəkildə saxlanılır və Gemini-ni söndürdükdə tətbiqdən silinir.</p>
+<p>Göndərilməzdən əvvəl telefon və kart nömrələri standart olaraq nişanlarla əvəz olunur (bunu söndürmək olar). «Qeydlərdən soruş» suala uyğun ən çoxu beş qeyd göndərir. Bu emala Google-un Gemini API üzrə şərtləri və məxfilik siyasəti tətbiq olunur.</p>
 
-<h2>4. Nə etmirik</h2>
-<p>Reklam göstərmirik, məlumatlarınızı satmırıq və ya paylaşmırıq, üçüncü tərəf analitikası və qəza hesabatı alətlərindən istifadə etmirik.</p>
+<h2>4. Serverimiz</h2>
+<p>Hər cihaza məhdud sayda pulsuz Clarote AI əməliyyatı vermək üçün tətbiq serverimizə (Google Firebase) cihazınızın Android identifikatorunun geri qaytarılmayan heşini göndərir. Server yalnız ondan alınmış açarlı heşi, əməliyyat sayğacını və bir neçə dəqiqəyə silinən birdəfəlik xidməti qeydləri saxlayır. Qeydləriniz serverə göndərilmir. Serveri sui-istifadədən qorumaq üçün Google Play Integrity (Firebase App Check) istifadə olunur: Google sorğunun əsl tətbiqdən gəldiyini yoxlayır.</p>
 
-<h2>5. Məlumatların silinməsi</h2>
-<p>Tətbiqdə qeydləri istənilən vaxt silə bilərsiniz. Tətbiq cihazdan silindikdə onun saxladığı bütün məlumatlar silinir. Tətbiq məlumatları cihazın ehtiyat nüsxələrinə daxil edilmir.</p>
+<h2>5. Mikrofon və nitqin tanınması</h2>
+<p>Tətbiq nitqinizi mətnə çevirmək üçün mikrofon icazəsi istəyir. Nitqin tanınmasını cihazınızın nitq tanıma xidməti həyata keçirir. Bu xidməti Google təqdim edə bilər və cihaz tənzimləmələrindən asılı olaraq səsi öz serverlərində emal edə bilər. Clarote yalnız tanınmış mətni alır.</p>
 
-<h2>6. Uşaqlar</h2>
+<h2>6. Bildirişlər və kilid</h2>
+<p>Xatırlatmalar və səhər xülasəsi telefonda yaradılır, onlar haqqında bizə heç nə göndərilmir. Tətbiq kilidi Android ekran kilidindən (barmaq izi, üz və ya PIN) istifadə edir; tətbiq biometrik məlumatlarınızı almır.</p>
+
+<h2>7. Nə etmirik</h2>
+<p>Reklam göstərmirik, məlumatlarınızı satmırıq və reklam üçün paylaşmırıq, üçüncü tərəf analitikası və qəza hesabatı alətlərindən istifadə etmirik.</p>
+
+<h2>8. Məlumatların silinməsi</h2>
+<p>Tətbiqdə qeydləri istənilən vaxt silə bilərsiniz. Tətbiq cihazdan silindikdə onun saxladığı bütün məlumatlar, o cümlədən süni intellekt modeli silinir. Tətbiq məlumatları cihazın ehtiyat nüsxələrinə daxil edilmir. Serverdəki sayğacda qeydlər yoxdur və o, adınızla və ya hər hansı hesabla əlaqələndirilmir; onunla bağlı suallar üçün aşağıdakı ünvana yazın.</p>
+
+<h2>9. Uşaqlar</h2>
 <p>Tətbiq 18 yaşdan kiçik şəxslər üçün nəzərdə tutulmayıb və biz onların məlumatlarını bilərəkdən toplamırıq.</p>
 
-<h2>7. Dəyişikliklər</h2>
+<h2>10. Dəyişikliklər</h2>
 <p>Bu siyasəti dəyişsək, yuxarıdakı tarixi yeniləyəcəyik. Əhəmiyyətli dəyişikliklər barədə tətbiqdə və ya mağaza səhifəsində məlumat veriləcək.</p>
 
-<h2>8. Əlaqə</h2>
+<h2>11. Əlaqə</h2>
 <p>Bu siyasətlə bağlı suallar: <a href="mailto:shahriyartechstack@gmail.com">shahriyartechstack@gmail.com</a>.</p>
 </section>
 </main>
